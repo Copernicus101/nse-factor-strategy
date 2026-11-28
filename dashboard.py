@@ -8,7 +8,7 @@ st.set_page_config(page_title="NSE Factor Bot", layout="wide")
 st.title("NSE Factor Strategy: Backtest and Paper Trading")
 st.caption("Virtual money only. Not investment advice.")
 
-tab1, tab2, tab3 = st.tabs(["Paper trading (live)", "10-year backtest", "TradingView chart"])
+tab1, tab2, tab3, tab4 = st.tabs(["Paper trading (live)", "10-year backtest", "TradingView chart", "Strategy race"])
 
 with tab1:
     eq_file = RESULTS_DIR / "paper_equity.csv"
@@ -36,8 +36,14 @@ with tab2:
     if m.exists():
         st.dataframe(pd.read_csv(m, index_col=0).round(3))
         st.line_chart(pd.read_csv(RESULTS_DIR / "backtest_equity.csv", index_col=0, parse_dates=True))
+        st.markdown(
+            "- **strategy**: top 10 by factor score, rebalanced monthly\n"
+            "- **equal_weight_40**: all eligible stocks in the same list, equal weight. "
+            "Strategy minus this = what the ranking adds\n"
+            "- **nifty50_etf_tr**: Nifty 50 ETF including dividends (fair index comparison)\n"
+            "- **nifty50_price**: Nifty 50 price index, no dividends (understates the index)")
         st.caption("Limitations: survivorship bias (universe picked today), no taxes, "
-                   "0.1% cost assumed, adjusted-close prices.")
+                   "0.1% cost on the strategy only, adjusted-close prices.")
     else:
         st.info("Run: python backtest.py")
 
@@ -48,3 +54,18 @@ with tab3:
     <script src="https://s3.tradingview.com/tv.js"></script>
     <script>new TradingView.widget({{"width":"100%","height":520,"symbol":"NSE:{sym.replace('&','_').replace('-','_')}",
     "interval":"D","theme":"light","style":"1","container_id":"tv"}});</script>""", height=540)
+
+with tab4:
+    summ = RESULTS_DIR / "race_summary.csv"
+    if summ.exists():
+        st.subheader("Latest daily report")
+        st.dataframe(pd.read_csv(summ), use_container_width=True)
+        st.subheader("Official daily values")
+        st.line_chart(pd.read_csv(RESULTS_DIR / "race_equity.csv", index_col="date"))
+        intr = RESULTS_DIR / "race_intraday.csv"
+        if intr.exists():
+            st.subheader("Intraday snapshots (delayed data)")
+            st.line_chart(pd.read_csv(intr, index_col="time"))
+        st.caption("A few weeks cannot show which strategy is better. Treat this as a log.")
+    else:
+        st.info("Run: python strategy_race.py init")
