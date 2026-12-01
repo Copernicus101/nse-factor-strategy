@@ -9,6 +9,8 @@ import pandas as pd
 from config import TOP_N, COST, START_CAPITAL, RESULTS_DIR, DATA_START
 from data import load_prices
 from factors import compute_factors, score_stocks
+from data_checks import check_universe
+from audit_log import log_run, log_signals, log_positions
 
 STATE = RESULTS_DIR / "paper_state.json"
 TRADES = RESULTS_DIR / "paper_trades.csv"
@@ -47,11 +49,17 @@ def init():
     if STATE.exists():
         sys.exit("Already initialised. Delete results/paper_* files to restart.")
     adj, close, divs, bench, today = _latest()
+    missing = check_universe(adj)
+    if missing and "--force" not in sys.argv:
+        sys.exit(f"Missing tickers: {', '.join(missing)}. Rerun (it is often a temporary download "
+                 "error), or add --force to start with the smaller universe.")
     holdings, cash, trades = _buy_top(adj, close, divs, today, START_CAPITAL)
     state = {"start_date": str(today.date()), "cash": cash, "holdings": holdings,
              "nifty_base": float(bench.loc[:today].iloc[-1])}
     STATE.write_text(json.dumps(state, indent=2))
     _log_trades(trades)
+    log_signals(adj, close, divs, today, {"paper_main": list(holdings)}, "paper_init")
+    log_run("paper_init", date=today.date(), tickers=adj.shape[1], missing=check_universe(adj))
     print("Bought:", ", ".join(holdings))
     update()
 
@@ -67,6 +75,8 @@ def update():
                     "last_price": round(px, 2),
                     "pnl_pct": round((px / h["buy_price"] - 1) * 100, 2)})
     pd.DataFrame(pos).to_csv(POSITIONS, index=False)
+    log_positions({"paper_main": state}, close.ffill().iloc[-1], today)
+    log_run("paper_update", date=today.date(), missing=check_universe(adj))
 
     nifty = START_CAPITAL * float(bench.iloc[-1]) / state["nifty_base"]
     row = pd.DataFrame([{"date": str(today.date()), "portfolio": round(value, 2),

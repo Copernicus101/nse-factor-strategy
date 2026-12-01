@@ -44,6 +44,14 @@ with tab2:
             "- **nifty50_price**: Nifty 50 price index, no dividends (understates the index)")
         st.caption("Limitations: survivorship bias (universe picked today), no taxes, "
                    "0.1% cost on the strategy only, adjusted-close prices.")
+        vm = RESULTS_DIR / "variants_metrics.csv"
+        if vm.exists():
+            st.subheader("All strategies (full metrics vs Nifty ETF)")
+            st.dataframe(pd.read_csv(vm, index_col=0).round(3), use_container_width=True)
+            vc = RESULTS_DIR / "variants_cost_sensitivity.csv"
+            if vc.exists():
+                st.subheader("CAGR by transaction cost")
+                st.dataframe(pd.read_csv(vc, index_col=0).round(3), use_container_width=True)
     else:
         st.info("Run: python backtest.py")
 

@@ -3,6 +3,7 @@ and the same start date. Decisions are made at the close; this file only buys at
 and then marks to market.
   python strategy_race.py init       # once: each strategy buys its picks at the latest close
   python strategy_race.py update     # after 3:30 pm IST: official daily numbers + report
+  python strategy_race.py rebalance  # last trading day of the month: re-pick every strategy
   python strategy_race.py snapshot   # optional: intraday mark-to-market (delayed Yahoo data)
 """
 import json
@@ -13,6 +14,8 @@ import yfinance as yf
 from config import COST, START_CAPITAL, RESULTS_DIR, DATA_START
 from data import load_prices
 from strategies import STRATEGIES
+from data_checks import check_universe
+from audit_log import log_run, log_signals, log_positions
 
 IST = timezone(timedelta(hours=5, minutes=30))
 STATE = RESULTS_DIR / "race_state.json"
@@ -62,15 +65,22 @@ def init():
     if STATE.exists():
         sys.exit("Already initialised. Delete results/race_* files to restart.")
     adj, close, divs, bench, today = _latest()
+    missing = check_universe(adj)
+    if missing and "--force" not in sys.argv:
+        sys.exit(f"Missing tickers: {', '.join(missing)}. Rerun (it is often a temporary download "
+                 "error), or add --force to start with the smaller universe.")
     state = {"start_date": str(today.date()),
              "nifty_base": float(bench.loc[:today].iloc[-1]), "strategies": {}}
-    trades = []
+    trades, decisions = [], {}
     for name, fn in STRATEGIES.items():
         picks, n = fn(adj, close, divs, today)
+        decisions[name] = picks
         holdings, cash, tr = _buy(picks, n, close, today, START_CAPITAL)
         state["strategies"][name] = {"cash": cash, "holdings": holdings}
         trades += [{"strategy": name, **x} for x in tr]
         print(f"{name}: " + ", ".join(t.replace(".NS", "") for t in holdings))
+    log_signals(adj, close, divs, today, decisions, "init")
+    log_run("init", date=today.date(), tickers=adj.shape[1], missing=check_universe(adj))
     STATE.write_text(json.dumps(state, indent=2))
     _append(TRADES, pd.DataFrame(trades))
     update()
@@ -90,6 +100,8 @@ def update():
         eq = pd.concat([old[old["date"] != row["date"]], eq])
     eq = eq.reset_index(drop=True)
     eq.to_csv(EQUITY, index=False)
+    log_positions(state["strategies"], px, today)
+    log_run("update", date=today.date(), prices=int(px.notna().sum()), missing=check_universe(adj))
     _report(state, eq, px, today)
 
 
@@ -125,6 +137,33 @@ def _report(state, eq, px, today):
     print(text)
 
 
+def rebalance():
+    """Sell everything at the latest close and re-pick. Costs are charged on all trades,
+    so this is slightly more conservative than the backtest, which charges only replaced slots."""
+    state = json.loads(STATE.read_text())
+    adj, close, divs, bench, today = _latest()
+    px = close.ffill().iloc[-1]
+    day, trades, decisions = str(today.date()), [], {}
+    for name, fn in STRATEGIES.items():
+        s = state["strategies"][name]
+        cash = s["cash"]
+        for t, h in s["holdings"].items():
+            p = _price(px, t, h["buy_price"])
+            cash += h["shares"] * p * (1 - COST)
+            trades.append({"strategy": name, "date": day, "action": "SELL", "ticker": t,
+                           "shares": h["shares"], "price": round(p, 2)})
+        picks, n = fn(adj, close, divs, today)
+        decisions[name] = picks
+        holdings, cash, buys = _buy(picks, n, close, today, cash)
+        s["cash"], s["holdings"] = cash, holdings
+        trades += [{"strategy": name, **x} for x in buys]
+    log_signals(adj, close, divs, today, decisions, "rebalance")
+    log_run("rebalance", date=today.date(), tickers=adj.shape[1], missing=check_universe(adj))
+    STATE.write_text(json.dumps(state, indent=2))
+    _append(TRADES, pd.DataFrame(trades))
+    update()
+
+
 def intraday_prices(tickers):
     """Latest 5-minute close per ticker. Yahoo data for NSE is delayed and can have gaps."""
     df = yf.download(tickers, period="1d", interval="5m", auto_adjust=False,
@@ -145,5 +184,5 @@ def snapshot():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"init": init, "update": update, "snapshot": snapshot}.get(
+    {"init": init, "update": update, "rebalance": rebalance, "snapshot": snapshot}.get(
         cmd, lambda: print(__doc__))()

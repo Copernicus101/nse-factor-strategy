@@ -1,0 +1,6 @@
+Universe: 40 requested, 40 downloaded.
+Missing tickers: none
+Latest price date: 2026-11-27
+Stale tickers (no price in the last 5 days): none
+Late-start tickers (limited early history): DIXON.NS, DMART.NS, HAL.NS, POLYCAB.NS
+Daily moves above 40% (real events or data errors, check them): 0

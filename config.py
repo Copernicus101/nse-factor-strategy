@@ -24,7 +24,7 @@ BENCHMARK = "^NSEI"  # Nifty 50
 DATA_START = "2012-01-01"   # extra years so the first backtest date has 3y history
 BACKTEST_YEARS = 10
 TOP_N = 10                  # stocks held at once
-COST = 0.001                # 0.1% cost per buy or sell
+COST = 0.0025                # 0.25% cost per buy or sell
 START_CAPITAL = 1_000_000   # virtual rupees for paper trading
 
 # Factor weights (must add up to 1). Higher score = better stock.
