@@ -20,13 +20,19 @@ def load_prices(use_cache=True, start=DATA_START):
         return pd.read_pickle(cache)
 
     raw = yf.download(TICKERS, start=start, auto_adjust=False, actions=True,
-                      threads=False,progress=False, group_by="column")
+                      progress=False, group_by="column", threads=False)
     adj = raw["Adj Close"].dropna(axis=1, how="all")
     close = raw["Close"][adj.columns]
     divs = raw["Dividends"][adj.columns].fillna(0.0)
 
+    # Yahoo can return a newest row with few or no prices (new calendar day, market not
+    # yet traded). Drop trailing rows where fewer than 90% of tickers have a price.
+    coverage = adj.notna().sum(axis=1) >= 0.9 * adj.shape[1]
+    last_ok = coverage[coverage].index[-1]
+    adj, close, divs = adj.loc[:last_ok], close.loc[:last_ok], divs.loc[:last_ok]
+
     b = yf.download(BENCHMARK, start=start, auto_adjust=False, progress=False)
-    bench = _single(b["Close"]).dropna()
+    bench = _single(b["Close"]).dropna().loc[:last_ok]
 
     out = (adj, close, divs, bench)
     pd.to_pickle(out, cache)

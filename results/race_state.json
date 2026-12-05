@@ -1,0 +1,384 @@
+{
+  "start_date": "2026-12-04",
+  "nifty_base": 25698.900390625,
+  "strategies": {
+    "factor_rank": {
+      "cash": 26869.735498352064,
+      "holdings": {
+        "DIVISLAB.NS": {
+          "shares": 7,
+          "buy_price": 12841.0
+        },
+        "ICICIBANK.NS": {
+          "shares": 59,
+          "buy_price": 1663.0
+        },
+        "EICHERMOT.NS": {
+          "shares": 12,
+          "buy_price": 8100.0
+        },
+        "COALINDIA.NS": {
+          "shares": 257,
+          "buy_price": 387.5
+        },
+        "SUNPHARMA.NS": {
+          "shares": 53,
+          "buy_price": 1872.4000244140625
+        },
+        "SBIN.NS": {
+          "shares": 88,
+          "buy_price": 1126.9000244140625
+        },
+        "BAJAJ-AUTO.NS": {
+          "shares": 9,
+          "buy_price": 10027.0
+        },
+        "KOTAKBANK.NS": {
+          "shares": 188,
+          "buy_price": 529.9500122070312
+        },
+        "HAL.NS": {
+          "shares": 18,
+          "buy_price": 5452.0
+        },
+        "NTPC.NS": {
+          "shares": 309,
+          "buy_price": 322.0
+        }
+      }
+    },
+    "rank_trend": {
+      "cash": 316921.556748352,
+      "holdings": {
+        "DIVISLAB.NS": {
+          "shares": 7,
+          "buy_price": 12841.0
+        },
+        "ICICIBANK.NS": {
+          "shares": 59,
+          "buy_price": 1663.0
+        },
+        "EICHERMOT.NS": {
+          "shares": 12,
+          "buy_price": 8100.0
+        },
+        "SUNPHARMA.NS": {
+          "shares": 53,
+          "buy_price": 1872.4000244140625
+        },
+        "SBIN.NS": {
+          "shares": 88,
+          "buy_price": 1126.9000244140625
+        },
+        "KOTAKBANK.NS": {
+          "shares": 188,
+          "buy_price": 529.9500122070312
+        },
+        "HAL.NS": {
+          "shares": 18,
+          "buy_price": 5452.0
+        }
+      }
+    },
+    "momentum_only": {
+      "cash": 27961.76968872067,
+      "holdings": {
+        "DIVISLAB.NS": {
+          "shares": 7,
+          "buy_price": 12841.0
+        },
+        "TITAN.NS": {
+          "shares": 21,
+          "buy_price": 4575.0
+        },
+        "BAJAJ-AUTO.NS": {
+          "shares": 9,
+          "buy_price": 10027.0
+        },
+        "HINDALCO.NS": {
+          "shares": 109,
+          "buy_price": 907.5
+        },
+        "COALINDIA.NS": {
+          "shares": 257,
+          "buy_price": 387.5
+        },
+        "ADANIENT.NS": {
+          "shares": 38,
+          "buy_price": 2612.89990234375
+        },
+        "HAL.NS": {
+          "shares": 18,
+          "buy_price": 5452.0
+        },
+        "KOTAKBANK.NS": {
+          "shares": 188,
+          "buy_price": 529.9500122070312
+        },
+        "TATASTEEL.NS": {
+          "shares": 616,
+          "buy_price": 161.89999389648438
+        },
+        "ICICIBANK.NS": {
+          "shares": 59,
+          "buy_price": 1663.0
+        }
+      }
+    },
+    "low_vol": {
+      "cash": 6260.603728027432,
+      "holdings": {
+        "CIPLA.NS": {
+          "shares": 67,
+          "buy_price": 1470.0
+        },
+        "SUNPHARMA.NS": {
+          "shares": 53,
+          "buy_price": 1872.4000244140625
+        },
+        "NTPC.NS": {
+          "shares": 309,
+          "buy_price": 322.0
+        },
+        "POWERGRID.NS": {
+          "shares": 381,
+          "buy_price": 261.54998779296875
+        },
+        "BRITANNIA.NS": {
+          "shares": 20,
+          "buy_price": 4898.0
+        },
+        "ICICIBANK.NS": {
+          "shares": 59,
+          "buy_price": 1663.0
+        },
+        "KOTAKBANK.NS": {
+          "shares": 188,
+          "buy_price": 529.9500122070312
+        },
+        "ITC.NS": {
+          "shares": 330,
+          "buy_price": 302.1499938964844
+        },
+        "NESTLEIND.NS": {
+          "shares": 77,
+          "buy_price": 1294.199951171875
+        },
+        "HINDUNILVR.NS": {
+          "shares": 45,
+          "buy_price": 2207.0
+        }
+      }
+    },
+    "reversal": {
+      "cash": 20794.215710220247,
+      "holdings": {
+        "TATASTEEL.NS": {
+          "shares": 616,
+          "buy_price": 161.89999389648438
+        },
+        "POLYCAB.NS": {
+          "shares": 13,
+          "buy_price": 7349.0
+        },
+        "BAJAJ-AUTO.NS": {
+          "shares": 9,
+          "buy_price": 10027.0
+        },
+        "COALINDIA.NS": {
+          "shares": 257,
+          "buy_price": 387.5
+        },
+        "WIPRO.NS": {
+          "shares": 510,
+          "buy_price": 195.49000549316406
+        },
+        "ONGC.NS": {
+          "shares": 449,
+          "buy_price": 222.1300048828125
+        },
+        "HINDALCO.NS": {
+          "shares": 109,
+          "buy_price": 907.5
+        },
+        "BRITANNIA.NS": {
+          "shares": 20,
+          "buy_price": 4898.0
+        },
+        "HCLTECH.NS": {
+          "shares": 69,
+          "buy_price": 1438.800048828125
+        },
+        "TITAN.NS": {
+          "shares": 21,
+          "buy_price": 4575.0
+        }
+      }
+    },
+    "equal_weight": {
+      "cash": 72182.64972843164,
+      "holdings": {
+        "ADANIENT.NS": {
+          "shares": 9,
+          "buy_price": 2612.89990234375
+        },
+        "ASIANPAINT.NS": {
+          "shares": 9,
+          "buy_price": 2576.300048828125
+        },
+        "AXISBANK.NS": {
+          "shares": 17,
+          "buy_price": 1443.0
+        },
+        "BAJAJ-AUTO.NS": {
+          "shares": 2,
+          "buy_price": 10027.0
+        },
+        "BAJAJFINSV.NS": {
+          "shares": 14,
+          "buy_price": 1776.5999755859375
+        },
+        "BAJFINANCE.NS": {
+          "shares": 23,
+          "buy_price": 1060.5
+        },
+        "BRITANNIA.NS": {
+          "shares": 5,
+          "buy_price": 4898.0
+        },
+        "CIPLA.NS": {
+          "shares": 16,
+          "buy_price": 1470.0
+        },
+        "COALINDIA.NS": {
+          "shares": 64,
+          "buy_price": 387.5
+        },
+        "DIVISLAB.NS": {
+          "shares": 1,
+          "buy_price": 12841.0
+        },
+        "DIXON.NS": {
+          "shares": 1,
+          "buy_price": 12785.0
+        },
+        "DMART.NS": {
+          "shares": 6,
+          "buy_price": 3579.800048828125
+        },
+        "EICHERMOT.NS": {
+          "shares": 3,
+          "buy_price": 8100.0
+        },
+        "HAL.NS": {
+          "shares": 4,
+          "buy_price": 5452.0
+        },
+        "HCLTECH.NS": {
+          "shares": 17,
+          "buy_price": 1438.800048828125
+        },
+        "HDFCBANK.NS": {
+          "shares": 28,
+          "buy_price": 862.0999755859375
+        },
+        "HINDALCO.NS": {
+          "shares": 27,
+          "buy_price": 907.5
+        },
+        "HINDUNILVR.NS": {
+          "shares": 11,
+          "buy_price": 2207.0
+        },
+        "ICICIBANK.NS": {
+          "shares": 14,
+          "buy_price": 1663.0
+        },
+        "INFY.NS": {
+          "shares": 21,
+          "buy_price": 1171.300048828125
+        },
+        "ITC.NS": {
+          "shares": 82,
+          "buy_price": 302.1499938964844
+        },
+        "KOTAKBANK.NS": {
+          "shares": 47,
+          "buy_price": 529.9500122070312
+        },
+        "LT.NS": {
+          "shares": 6,
+          "buy_price": 4110.7001953125
+        },
+        "M&M.NS": {
+          "shares": 7,
+          "buy_price": 3385.0
+        },
+        "MARUTI.NS": {
+          "shares": 1,
+          "buy_price": 13521.0
+        },
+        "NESTLEIND.NS": {
+          "shares": 19,
+          "buy_price": 1294.199951171875
+        },
+        "NTPC.NS": {
+          "shares": 77,
+          "buy_price": 322.0
+        },
+        "ONGC.NS": {
+          "shares": 112,
+          "buy_price": 222.1300048828125
+        },
+        "PIDILITIND.NS": {
+          "shares": 16,
+          "buy_price": 1556.4000244140625
+        },
+        "POLYCAB.NS": {
+          "shares": 3,
+          "buy_price": 7349.0
+        },
+        "POWERGRID.NS": {
+          "shares": 95,
+          "buy_price": 261.54998779296875
+        },
+        "RELIANCE.NS": {
+          "shares": 18,
+          "buy_price": 1341.5999755859375
+        },
+        "SBIN.NS": {
+          "shares": 22,
+          "buy_price": 1126.9000244140625
+        },
+        "SUNPHARMA.NS": {
+          "shares": 13,
+          "buy_price": 1872.4000244140625
+        },
+        "TATASTEEL.NS": {
+          "shares": 154,
+          "buy_price": 161.89999389648438
+        },
+        "TCS.NS": {
+          "shares": 9,
+          "buy_price": 2546.0
+        },
+        "TITAN.NS": {
+          "shares": 5,
+          "buy_price": 4575.0
+        },
+        "TRENT.NS": {
+          "shares": 7,
+          "buy_price": 3354.300048828125
+        },
+        "ULTRACEMCO.NS": {
+          "shares": 2,
+          "buy_price": 11869.0
+        },
+        "WIPRO.NS": {
+          "shares": 127,
+          "buy_price": 195.49000549316406
+        }
+      }
+    }
+  }
+}

@@ -13,6 +13,11 @@ def check_universe(adj):
     return sorted(set(TICKERS) - set(adj.columns))
 
 
+def check_latest_row(adj):
+    """Tickers with no price on the latest date."""
+    return [t for t in adj.columns if pd.isna(adj[t].iloc[-1])]
+
+
 def build_report(adj):
     last = adj.index[-1]
     missing = check_universe(adj)
@@ -24,7 +29,8 @@ def build_report(adj):
     lines = [
         f"Universe: {len(TICKERS)} requested, {adj.shape[1]} downloaded.",
         "Missing tickers: " + (", ".join(missing) if missing else "none"),
-        f"Latest price date: {last.date()}",
+        f"Latest price date: {last.date()} ({adj.shape[1] - len(check_latest_row(adj))} of "
+        f"{adj.shape[1]} tickers have a price that day)",
         "Stale tickers (no price in the last 5 days): " + (", ".join(stale) if stale else "none"),
         "Late-start tickers (limited early history): " + (", ".join(late) if late else "none"),
         f"Daily moves above 40% (real events or data errors, check them): {len(big)}",

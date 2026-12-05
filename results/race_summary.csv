@@ -1,0 +1,8 @@
+strategy,value,day_%,since_start_%,vs_nifty_pp,best_holding,worst_holding
+nifty50,1000000,0.0,0.0,0.0,,
+rank_trend,998297,-0.17,-0.17,-0.17,DIVISLAB +0.0%,DIVISLAB +0.0%
+equal_weight,997686,-0.23,-0.23,-0.23,ADANIENT +0.0%,ADANIENT +0.0%
+momentum_only,997576,-0.24,-0.24,-0.24,DIVISLAB +0.0%,DIVISLAB +0.0%
+factor_rank,997573,-0.24,-0.24,-0.24,DIVISLAB +0.0%,DIVISLAB +0.0%
+reversal,997558,-0.24,-0.24,-0.24,TATASTEEL +0.0%,TATASTEEL +0.0%
+low_vol,997522,-0.25,-0.25,-0.25,CIPLA +0.0%,CIPLA +0.0%

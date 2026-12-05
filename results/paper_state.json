@@ -1,0 +1,47 @@
+{
+  "start_date": "2026-12-04",
+  "cash": 26869.735498352064,
+  "holdings": {
+    "DIVISLAB.NS": {
+      "shares": 7,
+      "buy_price": 12841.0
+    },
+    "ICICIBANK.NS": {
+      "shares": 59,
+      "buy_price": 1663.0
+    },
+    "EICHERMOT.NS": {
+      "shares": 12,
+      "buy_price": 8100.0
+    },
+    "COALINDIA.NS": {
+      "shares": 257,
+      "buy_price": 387.5
+    },
+    "SUNPHARMA.NS": {
+      "shares": 53,
+      "buy_price": 1872.4000244140625
+    },
+    "SBIN.NS": {
+      "shares": 88,
+      "buy_price": 1126.9000244140625
+    },
+    "BAJAJ-AUTO.NS": {
+      "shares": 9,
+      "buy_price": 10027.0
+    },
+    "KOTAKBANK.NS": {
+      "shares": 188,
+      "buy_price": 529.9500122070312
+    },
+    "HAL.NS": {
+      "shares": 18,
+      "buy_price": 5452.0
+    },
+    "NTPC.NS": {
+      "shares": 309,
+      "buy_price": 322.0
+    }
+  },
+  "nifty_base": 25698.900390625
+}

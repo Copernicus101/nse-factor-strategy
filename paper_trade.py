@@ -9,7 +9,7 @@ import pandas as pd
 from config import TOP_N, COST, START_CAPITAL, RESULTS_DIR, DATA_START
 from data import load_prices
 from factors import compute_factors, score_stocks
-from data_checks import check_universe
+from data_checks import check_universe, check_latest_row
 from audit_log import log_run, log_signals, log_positions
 
 STATE = RESULTS_DIR / "paper_state.json"
@@ -49,10 +49,12 @@ def init():
     if STATE.exists():
         sys.exit("Already initialised. Delete results/paper_* files to restart.")
     adj, close, divs, bench, today = _latest()
-    missing = check_universe(adj)
+    missing = check_universe(adj) + [f"{t} (no price on {today.date()})" for t in check_latest_row(adj)]
     if missing and "--force" not in sys.argv:
-        sys.exit(f"Missing tickers: {', '.join(missing)}. Rerun (it is often a temporary download "
-                 "error), or add --force to start with the smaller universe.")
+        sys.exit(f"Problem with the data: {', '.join(missing)}. Rerun later (it is often a temporary "
+                 "download problem), or add --force to start with fewer stocks.")
+    if compute_factors(adj, close, divs, today).empty:
+        sys.exit(f"No eligible stocks on {today.date()}: the latest data looks incomplete. Rerun later.")
     holdings, cash, trades = _buy_top(adj, close, divs, today, START_CAPITAL)
     state = {"start_date": str(today.date()), "cash": cash, "holdings": holdings,
              "nifty_base": float(bench.loc[:today].iloc[-1])}

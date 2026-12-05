@@ -14,7 +14,8 @@ import yfinance as yf
 from config import COST, START_CAPITAL, RESULTS_DIR, DATA_START
 from data import load_prices
 from strategies import STRATEGIES
-from data_checks import check_universe
+from factors import compute_factors
+from data_checks import check_universe, check_latest_row
 from audit_log import log_run, log_signals, log_positions
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -65,10 +66,12 @@ def init():
     if STATE.exists():
         sys.exit("Already initialised. Delete results/race_* files to restart.")
     adj, close, divs, bench, today = _latest()
-    missing = check_universe(adj)
+    missing = check_universe(adj) + [f"{t} (no price on {today.date()})" for t in check_latest_row(adj)]
     if missing and "--force" not in sys.argv:
-        sys.exit(f"Missing tickers: {', '.join(missing)}. Rerun (it is often a temporary download "
-                 "error), or add --force to start with the smaller universe.")
+        sys.exit(f"Problem with the data: {', '.join(missing)}. Rerun later (it is often a temporary "
+                 "download problem), or add --force to start with fewer stocks.")
+    if compute_factors(adj, close, divs, today).empty:
+        sys.exit(f"No eligible stocks on {today.date()}: the latest data looks incomplete. Rerun later.")
     state = {"start_date": str(today.date()),
              "nifty_base": float(bench.loc[:today].iloc[-1]), "strategies": {}}
     trades, decisions = [], {}
